@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nasreen Aydah| Portfolio</title>
+
+  <style>
+    :root {
+      --pink: #e83e8c;
+      --hot-pink: #ff4fa3;
+      --light-pink: #fff0f7;
+      --blush: #ffd6e9;
+      --dark: #252025;
+      --white: #ffffff;
+      --gray: #6f6870;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light-pink);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      border-bottom: 1px solid var(--blush);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--pink);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 8% 70px;
+      background:
+        radial-gradient(circle at 85% 20%, #ffc1dd 0, transparent 25%),
+        radial-gradient(circle at 10% 80%, #ffddec 0, transparent 30%),
+        var(--light-pink);
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 15px;
+      margin-bottom: 20px;
+      border-radius: 30px;
+      background: var(--blush);
+      color: var(--pink);
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 8vw, 6rem);
+      line-height: 0.95;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--pink);
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 1.15rem;
+      color: var(--gray);
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .primary {
+      background: var(--pink);
+      color: white;
+    }
+
+    .primary:hover {
+      background: var(--hot-pink);
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      border: 2px solid var(--pink);
+      color: var(--pink);
+    }
+
+    .secondary:hover {
+      background: var(--blush);
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      margin-bottom: 45px;
+    }
+
+    .section-title small {
+      color: var(--pink);
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-size: 2.7rem;
+      margin-top: 5px;
+    }
+
+    /* ABOUT */
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 800px;
+      font-size: 1.1rem;
+      color: var(--gray);
+    }
+
+    /* SKILLS */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 35px;
+      border-radius: 20px;
+      border: 1px solid var(--blush);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(232, 62, 140, 0.12);
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: var(--blush);
+      color: var(--pink);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .card ul {
+      padding-left: 20px;
+      color: var(--gray);
+    }
+
+    /* PROJECTS */
+    .projects {
+      background: #fff7fb;
+    }
+
+    .project {
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--pink);
+    }
+
+    .project h3 {
+      margin-bottom: 7px;
+    }
+
+    .project p {
+      color: var(--gray);
+    }
+
+    .project-tag {
+      display: inline-block;
+      margin-top: 15px;
+      margin-right: 7px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      background: var(--light-pink);
+      color: var(--pink);
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      background: var(--pink);
+      color: white;
+    }
+
+    .contact h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+
+    .contact .btn {
+      background: white;
+      color: var(--pink);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #c92f76;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    /* MOBILE */
+    @media (max-width: 800px) {
+      nav {
+        padding: 15px 5%;
+      }
+
+      nav ul {
+        gap: 12px;
+        font-size: 0.85rem;
+      }
+
+      section {
+        padding: 75px 6%;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 3.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">NASREEN AYDAH.</div>
+
+    <ul>
+      <li><a href="#about">Personal</a></li>
+      <li><a href="#cs">CS</a></li>
+      <li><a href="#marketing">Marketing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <span class="tag">CS × MARKETING</span>
+
+      <h1>
+        Hi, I'm <span>Nasreen Aydah.</span>
+      </h1>
+
+      <p>
+        Computer Science major. Marketing minor.
+        I like building things, solving problems, and creating
+        fun projects.
+      </p>
+
+      <div class="buttons">
+        <a href="#cs" class="btn primary">View My Work</a>
+        <a href="#contact" class="btn secondary">Let's Connect</a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- PERSONAL -->
+  <section id="about" class="about">
+
+    <div class="section-title">
+      <small>01 — Personal</small>
+      <h2>A little about me.</h2>
+    </div>
+
+    <div class="about-content">
+      <p>
+        Computer Science student at the University of Mississippi pursuing a minor in Marketing. 
+        Skilled in web development technologies including HTML, CSS, JavaScript, PHP, MySQL, 
+        and Java, with a passion for creating user-friendly and engaging web applications. 
+        
+    
+      </p>
+
+      <br>
+
+      <p>
+        Outside of school, you can find me sewing,
+        building a website, or probably overthinking my next project.
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- CS -->
+  <section id="cs">
+
+    <div class="section-title">
+      <small>02 — Computer Science</small>
+      <h2>I build things.</h2>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">⌘</div>
+        <h3>To-Do List Web Application</h3>
+        <p>
+          Built a To-Do List app with add, delete, 
+          and check task functionality  
+          Practiced front-end development and user interface design
+        </p>
+
+        <ul>
+          <li>HTML / CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">✦</div>
+        <h3>Travel Guide</h3>
+        <p>
+          Built a travel guide. 
+          You look for the country you are interested in 
+          and it gives you recommendations for food, housing, 
+          attractions,  transportation and the best time to travel
+        </p>
+
+        <ul>
+          <li>HTML / CSS / PHP</li>
+          <li>JavaScript</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+
+
+
+      
+
+      <div class="card">
+        <div class="card-icon">⌁</div>
+        <h3>Currently Learning</h3>
+        <p>
+          Technologies and concepts I'm exploring right now.
+        </p>
+
+        <ul>
+          <li>Web Development</li>
+          <li>Data / AI</li>
+          <li>UI / UX</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MARKETING -->
+  <section id="marketing" class="projects">
+
+    <div class="section-title">
+      <small>03 — Marketing</small>
+      <h2>I like to brainstorm and make my ideas come to life.</h2>
+    </div>
+
+    <div class="project">
+      <h3>A1 Auto Fleet</h3>
+
+      <p>
+        Currently developing a website for a new car rental business 
+        while also managing its social media presence 
+        to help build the brand and attract customers.
+
+      </p>
+
+      <span class="project-tag">Strategy</span>
+      <span class="project-tag">Branding</span>
+      <span class="project-tag">Research</span>
+    </div>
+
+    
+
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+
+    <h2>Let's connect.</h2>
+
+    <p>
+      Interested in working together, talking tech, or just saying hi?
+    </p>
+
+    <a href="mailto:niaydah@go.olemiss.edu" class="btn">
+      Email Me 
+    </a>
+
+    <a href="NasreenResume2026Fall.png" target="_blank" class="btn primary">
+        View Resume
+    </a>
+    <a href="https://github.com/Niaydah" target="_blank" class="btn primary">
+        GitHub
+    </a>
+    <a href="https://www.linkedin.com/in/nasreen-aydah-a81036337/" target="_blank" class="btn primary">
+        LinkedIn
+    </a>
+
+    
+
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Nasreen Aydah · Built with HTML & CSS
+  </footer>
+
+</body>
+</html>
+
